@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071d1a">
+<title>С днём рождения, Амир!</title>
+<style>
+:root{--bg:#071d1a;--bg2:#0d2b25;--gold:#e7c77b;--cream:#fff8e9;--muted:#c9d4c9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#1d493b 0%,var(--bg) 58%);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#e7c77b 1px,transparent 1px);background-size:34px 34px}
+main{width:min(920px,92%);margin:auto;position:relative}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:70px 16px 55px}
+.bismillah{color:var(--gold);font-size:clamp(20px,4vw,27px);letter-spacing:.04em;margin-bottom:32px;line-height:1.8}
+.ornament{color:var(--gold);font-size:25px;letter-spacing:13px;margin:12px 0}
+.kicker{font:12px/1.5 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(54px,12vw,104px);font-weight:normal;line-height:.98;margin:18px 0;color:var(--gold);text-shadow:0 8px 40px #0008}
+.subtitle{font-size:clamp(18px,3vw,23px);line-height:1.65;max-width:650px;color:var(--cream);margin:16px auto 28px}
+.date{border:1px solid #e7c77b88;padding:11px 24px;border-radius:99px;color:var(--gold);font:13px Arial,sans-serif;letter-spacing:.16em}
+.scroll{margin-top:58px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.2em}
+section{padding:60px 0;text-align:center}
+.card{background:linear-gradient(145deg,#15372eeb,#0c251fee);border:1px solid #d8b96c66;border-radius:24px;padding:clamp(25px,6vw,52px);box-shadow:0 24px 80px #0005}
+h2{font-size:clamp(29px,6vw,42px);font-weight:normal;color:var(--gold);margin:0 0 22px}
+p{font-size:18px;line-height:1.85;color:var(--cream);margin:12px auto;max-width:700px}
+.arabic{font-size:clamp(25px,5vw,34px);line-height:1.9;color:var(--gold);direction:rtl;margin:15px auto}
+.translit{font:italic 16px/1.8 Arial,sans-serif;color:var(--gold);margin-top:0}
+.meaning{font:14px/1.7 Arial,sans-serif;color:var(--muted);margin-top:0}
+.divider{color:var(--gold);font-size:24px;margin:25px 0}
+button{border:1px solid var(--gold);background:var(--gold);color:#10251f;border-radius:99px;padding:15px 28px;font: bold 14px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 28px #e7c77b33}
+#surprise{display:none;margin-top:25px;padding:22px;border-radius:16px;background:#071d1a88;border:1px solid #e7c77b55}
+#surprise p{font-size:17px}
+footer{text-align:center;padding:30px 12px 55px;color:var(--muted);font:12px/1.8 Arial,sans-serif}
+footer span{color:var(--gold)}
+@media(max-width:520px){.hero{padding-top:55px}.scroll{margin-top:40px}section{padding:35px 0}.card{border-radius:18px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="kicker">Особенный день</div>
+    <div class="ornament">✦ ✧ ✦</div>
+    <h1>Амир</h1>
+    <p class="subtitle">С днём рождения! Пусть новый год твоей жизни будет наполнен благом, спокойствием, крепкой верой и радостными моментами.</p>
+    <div class="date">19 ДЕКАБРЯ</div>
+    <div class="scroll">ЛИСТАЙ НИЖЕ ↓</div>
+  </header>
+
+  <section>
+    <div class="card">
+      <div class="ornament">✧</div>
+      <h2>От всего сердца</h2>
+      <p>Амир, пусть Всевышний Аллах хранит тебя, направляет на прямой путь и дарует баракат во всех благих делах. Желаем тебе здоровья, мудрости, терпения, душевного спокойствия и успеха в том, что принесёт пользу.</p>
+      <p>Пусть рядом будут искренние люди, в доме царят мир и тепло, а сердце всегда находит благодарность Всевышнему.</p>
+      <div class="divider">❖</div>
+      <div class="arabic">اللَّهُمَّ بَارِكْ لَهُ</div>
+      <p class="translit">Аллахумма барик ляху</p>
+      <p class="meaning">О Аллах, благослови его.</p>
+      <div class="arabic">الْحَمْدُ لِلَّهِ</div>
+      <p class="translit">Альхамду лиллях</p>
+      <p class="meaning">Хвала Аллаху.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Для тебя есть сюрприз</h2>
+      <p>Нажми на кнопку — здесь спрятаны ещё несколько тёплых слов.</p>
+      <button type="button" id="reveal">Открыть сюрприз ✨</button>
+      <div id="surprise">
+        <p>Пусть каждый новый день приближает тебя к тому, что действительно ценно. Пусть Аллах дарует тебе благой удел, оберегает от плохого и принимает твои добрые намерения.</p>
+        <div class="arabic">إِنْ شَاءَ اللَّهُ</div>
+        <p class="translit">Ин шаа Аллах</p>
+        <p class="meaning">Если будет на то воля Аллаха.</p>
+        <p>С наилучшими пожеланиями — твои близкие. 🤍</p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="ornament">✦</div>
+    <span>Амир</span> · 19 декабря<br>
+    Пусть в твоей жизни будет больше благого.
+  </footer>
+</main>
+<script>
+document.getElementById('reveal').addEventListener('click',function(){
+  const box=document.getElementById('surprise');
+  box.style.display='block';
+  this.textContent='Сюрприз открыт 🤍';
+  this.disabled=true;
+});
+</script>
+</body>
+</html>
