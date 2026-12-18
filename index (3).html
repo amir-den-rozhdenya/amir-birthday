@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С днём рождения, Амир! 💚</title>
+<meta name="theme-color" content="#04301f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold2:#f2c94c;--gold3:#c9971c;--gold1:#fff1b8;
+  --gg:linear-gradient(180deg,#fff3c4 0%,#f4cf55 40%,#c9971c 70%,#f7dd7a 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;color:#f6e7b4;overflow-x:hidden;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f2c94c' stroke-opacity='.14' stroke-width='1'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Cpath d='M0 0l20 20M80 0L60 20M0 80l20-20M80 80L60 60'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#0a5233 0%,#063d27 30%,#04301f 65%,#032114 100%);
+  -webkit-font-smoothing:antialiased}
+
+/* статичная золотая рамка */
+.frame{position:fixed;inset:8px;z-index:5;pointer-events:none;border:2px solid var(--gold3);border-radius:20px;
+  box-shadow:inset 0 0 0 5px #03261a,inset 0 0 0 6px rgba(242,201,76,.5)}
+.corner{position:fixed;z-index:6;width:clamp(60px,15vw,130px);pointer-events:none}
+.tl{top:4px;left:4px}.tr{top:4px;right:4px;transform:scaleX(-1)}
+.bl{bottom:4px;left:4px;transform:scaleY(-1)}.br{bottom:4px;right:4px;transform:scale(-1,-1)}
+
+.gold{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ar{font-family:'Amiri Quran','Traditional Arabic',serif;direction:rtl}
+section{min-height:70svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:90px clamp(26px,8vw,80px)}
+.divider{width:min(70vw,400px);height:20px;margin:.5rem auto 1.2rem;display:block}
+
+/* начало */
+.bism{font-size:clamp(2rem,7.5vw,4.2rem);line-height:1.8}
+.name{font-family:'Playfair Display',serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(3.6rem,19vw,9rem);letter-spacing:.06em;line-height:1.05;padding-left:.06em}
+.wish{font-size:clamp(1.35rem,4.6vw,2.1rem);margin:1.2rem 0 1.5rem;font-style:italic;font-weight:600;color:#fbefc0}
+.date{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(1rem,3.6vw,1.6rem);letter-spacing:.26em;
+  padding:.7em 1.5em;border:1px solid var(--gold3);border-radius:60px;background:rgba(2,26,17,.5)}
+
+/* поздравление */
+h2{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(2.2rem,8vw,4rem);margin-bottom:.6rem;line-height:1.15}
+.card{max-width:640px;font-size:clamp(1.2rem,3.9vw,1.55rem);line-height:1.6;font-weight:500;color:#fdf3cf;
+  background:rgba(2,26,17,.6);border:1px solid rgba(242,201,76,.5);border-radius:20px;padding:clamp(1.3rem,5vw,2.2rem)}
+.card p+p{margin-top:1em}
+.card b{color:var(--gold2);font-weight:600}
+
+/* сюрприз */
+.btn{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.1rem,4vw,1.5rem);cursor:pointer;
+  color:#2a1b00;border:0;border-radius:60px;padding:1em 2.4em;
+  background:linear-gradient(135deg,#fff0b0,#f2c94c 45%,#c9971c);
+  box-shadow:0 0 0 3px rgba(242,201,76,.5),0 6px 18px rgba(0,0,0,.4);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#secret{display:none;margin-top:1.8rem}
+#secret.open{display:block;animation:pop .6s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.amin{font-family:'Playfair Display',serif;font-weight:800;font-size:1.5em;margin-top:.8em;display:block}
+
+.end{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(2.3rem,10vw,5rem);line-height:1.2}
+
+/* появление (только opacity/transform — дёшево) */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#secret.open{animation:none}html{scroll-behavior:auto}}
+
+#top{min-height:100svh}
+.date{display:inline-block;font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(1rem,3.6vw,1.6rem);letter-spacing:.26em;
+  padding:.7em 1.5em .7em 1.75em;border:1px solid var(--gold3);border-radius:60px;background:rgba(2,26,17,.55);
+  box-shadow:0 0 0 4px rgba(2,26,17,.6),0 0 0 5px rgba(242,201,76,.35)}
+.bigmoon{width:clamp(54px,14vw,84px);margin-bottom:.2rem}
+.lan{position:absolute;top:30%;width:clamp(34px,9vw,62px);transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.l1{left:4.5vw}.l2{right:4.5vw;animation-delay:1.2s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.st{position:absolute;font-style:normal;color:var(--gold2);font-size:1.1rem;opacity:.35;animation:tw 3.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:.9}}
+.sep{display:flex;align-items:center;gap:14px;width:min(86vw,520px);margin:0 auto;padding:12px 0}
+.sep::before,.sep::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#c9971c,#f2c94c)}
+.sep::after{transform:scaleX(-1)}
+.sep svg{width:54px;flex:none}
+.card{position:relative;box-shadow:0 0 0 6px rgba(2,26,17,.7),0 0 0 7px rgba(242,201,76,.4)}
+.card::before,.card::after{content:"✦";position:absolute;left:50%;transform:translateX(-50%);color:var(--gold2);
+  background:#04301f;padding:0 12px;font-size:1.25rem;line-height:1}
+.card::before{top:-13px}.card::after{bottom:-13px}
+#end{padding-bottom:190px}
+.mosque{position:absolute;left:0;right:0;bottom:12px;width:100%;max-height:160px}
+@media (prefers-reduced-motion:reduce){.lan,.st{animation:none}}
+
+/* звёзды пожеланий */
+.hintp{font-size:clamp(1.1rem,3.8vw,1.4rem);font-style:italic;color:#fbefc0;margin-bottom:.4rem}
+.starsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,3vw,22px);width:min(100%,520px);margin:1rem 0 1.8rem}
+.sb{background:none;border:0;cursor:pointer;color:#fbefc0;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:6px 2px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sb svg{width:clamp(56px,18vw,88px);transition:transform .25s}
+.sb path{fill:rgba(242,201,76,.14);stroke:#f2c94c;stroke-width:1.6;stroke-linejoin:round;transition:fill .3s}
+.sb:active svg{transform:scale(.88)}
+.sb.on svg{transform:scale(1.1)}
+.sb.on path{fill:url(#g)}
+.sb:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+.sb span{font-size:clamp(1.05rem,3.7vw,1.3rem);font-weight:600}
+.sb.on span{color:var(--gold2)}
+.wishbox{width:100%;max-width:560px;min-height:6.2em;display:flex;align-items:center;justify-content:center}
+.wishbox .mute{opacity:.7;font-style:italic}
+.wishbox p.pop{animation:pop .5s ease both}
+/* фонари в небе */
+#end>.divider,#end>.end{position:relative;z-index:2}
+#end{overflow:hidden}
+.mosque{z-index:1}
+.sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky svg{position:absolute;bottom:-110px;height:auto;opacity:0;will-change:transform;animation:rise var(--t) linear var(--dl) infinite paused}
+#end.go .sky svg{animation-play-state:running}
+@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.95}75%{opacity:.85}100%{transform:translate3d(var(--x),-75svh,0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sky{display:none}}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<svg style="display:none"><defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f2c94c"/><stop offset="1" stop-color="#a87a14"/></linearGradient>
+  <g id="orn" fill="none" stroke="url(#g)" stroke-width="2" stroke-linecap="round">
+    <path d="M4 4H110M4 4V110"/><path d="M14 14H80M14 14V80" opacity=".6"/>
+    <path d="M30 30c30 0 52 14 62 40M30 30c0 30 14 52 40 62"/>
+    <path d="M44 44c18-2 30 6 34 18-12-2-22-8-34-18zM44 44c-2 18 6 30 18 34-2-12-8-22-18-34z" fill="url(#g)"/>
+    <circle cx="30" cy="30" r="6" fill="url(#g)"/><circle cx="104" cy="4" r="3" fill="url(#g)"/><circle cx="4" cy="104" r="3" fill="url(#g)"/>
+  </g>
+  <g id="div" fill="none" stroke="url(#g)" stroke-width="2">
+    <path d="M0 10H170M250 10H420"/><path d="M185 10l12-8 13 8-13 8z" fill="url(#g)"/>
+    <path d="M168 10c8-8 14 0 17 0M252 10c-8-8-14 0-17 0"/>
+  </g>
+  <g id="moon"><path d="M34 4A18 18 0 1 0 34 36A16 16 0 0 1 34 4z" fill="url(#g)"/>
+    <path d="M44 9l1.8 4.2 4.5.4-3.4 3 1 4.4-3.9-2.3-3.9 2.3 1-4.4-3.4-3 4.5-.4z" fill="url(#g)"/></g>
+  <g id="lantern" fill="none" stroke="url(#g)" stroke-width="2" stroke-linejoin="round">
+    <path d="M30 0v14"/><circle cx="30" cy="16" r="3" fill="url(#g)"/>
+    <path d="M22 26c0-6 4-9 8-12 4 3 8 6 8 12z" fill="url(#g)"/>
+    <path d="M20 26h20l3 6H17z" fill="url(#g)"/>
+    <path d="M19 32h22l-3 44H22z" fill="rgba(242,201,76,.22)"/>
+    <path d="M25 36v36M35 36v36M30 36v36" opacity=".7"/>
+    <ellipse cx="30" cy="54" rx="4" ry="9" fill="#fff3c4" stroke="none"/>
+    <path d="M20 76h20l-3 6H23z" fill="url(#g)"/><path d="M30 82v8"/><circle cx="30" cy="92" r="2.5" fill="url(#g)"/>
+  </g>
+</defs></svg>
+<svg class="corner tl" viewBox="0 0 120 120"><use href="#orn"/></svg>
+<svg class="corner tr" viewBox="0 0 120 120"><use href="#orn"/></svg>
+<svg class="corner bl" viewBox="0 0 120 120"><use href="#orn"/></svg>
+<svg class="corner br" viewBox="0 0 120 120"><use href="#orn"/></svg>
+
+<section id="top">
+  <svg class="lan l1" viewBox="0 0 60 96"><use href="#lantern"/></svg>
+  <svg class="lan l2" viewBox="0 0 60 96"><use href="#lantern"/></svg>
+  <i class="st" style="top:12%;left:24%">✦</i><i class="st" style="top:9%;right:22%;animation-delay:.8s">✦</i>
+  <i class="st" style="top:30%;left:10%;animation-delay:1.4s;font-size:.8rem">✦</i><i class="st" style="top:33%;right:9%;animation-delay:.3s;font-size:.8rem">✦</i>
+  <i class="st" style="bottom:14%;left:18%;animation-delay:1.1s">✦</i><i class="st" style="bottom:12%;right:16%;animation-delay:1.8s">✦</i>
+  <svg class="bigmoon rv" viewBox="0 0 60 40"><use href="#moon"/></svg>
+  <div class="bism ar gold rv">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <svg class="divider rv" viewBox="0 0 420 20"><use href="#div"/></svg>
+  <h1 class="name gold rv">Амир</h1>
+  <p class="wish rv">Даьл даькъал вовла хьо 💚</p>
+  <div class="date rv"><span class="gold">✦ 19 ДЕКАБРЯ ✦</span></div>
+</section>
+
+<div class="sep rv"><svg viewBox="0 0 60 40"><use href="#moon"/></svg></div>
+
+<section id="wish">
+  <h2 class="gold rv">От всего сердца</h2>
+  <svg class="divider rv" viewBox="0 0 420 20"><use href="#div"/></svg>
+  <div class="card rv">
+    <p><b>Амир</b>, альхамду лиллях, что Аллах даровал тебе ещё один год жизни.</p>
+    <p>Я желаю тебе крепкого здоровья, мудрости, терпения, душевного спокойствия и успеха во всём благом.</p>
+    <p>Пусть Всевышний Аллах хранит тебя, укрепляет твой иман и направляет на прямой путь. Пусть в твоей жизни всегда будет место для добра, искренности и благодарности.</p>
+    <p><b>МашаАллах</b>, пусть всё хорошее, что есть в твоей жизни, приумножается. Пусть Аллах оберегает тебя от плохого и дарует тебе благой удел.</p>
+  </div>
+</section>
+
+<div class="sep rv"><svg viewBox="0 0 60 40"><use href="#moon"/></svg></div>
+
+<section id="stars">
+  <h2 class="gold rv">Звёзды пожеланий</h2>
+  <p class="hintp rv">Нажми на звезду ✦ и открой пожелание</p>
+  <div class="starsgrid">
+    <button class="sb rv" type="button" aria-pressed="false" data-w="Амир, пусть Аллах даст тебе крепкое здоровье и силы на всё благое."><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30.0 2.0L34.8 18.5L49.8 10.2L41.5 25.2L58.0 30.0L41.5 34.8L49.8 49.8L34.8 41.5L30.0 58.0L25.2 41.5L10.2 49.8L18.5 34.8L2.0 30.0L18.5 25.2L10.2 10.2L25.2 18.5z"/></svg><span>Здоровье</span></button>
+    <button class="sb rv" type="button" aria-pressed="false" data-w="Пусть твой иман крепнет с каждым днём, а сердце тянется к добру."><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30.0 2.0L34.8 18.5L49.8 10.2L41.5 25.2L58.0 30.0L41.5 34.8L49.8 49.8L34.8 41.5L30.0 58.0L25.2 41.5L10.2 49.8L18.5 34.8L2.0 30.0L18.5 25.2L10.2 10.2L25.2 18.5z"/></svg><span>Иман</span></button>
+    <button class="sb rv" type="button" aria-pressed="false" data-w="Пусть Всевышний наделит тебя мудростью в каждом решении."><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30.0 2.0L34.8 18.5L49.8 10.2L41.5 25.2L58.0 30.0L41.5 34.8L49.8 49.8L34.8 41.5L30.0 58.0L25.2 41.5L10.2 49.8L18.5 34.8L2.0 30.0L18.5 25.2L10.2 10.2L25.2 18.5z"/></svg><span>Мудрость</span></button>
+    <button class="sb rv" type="button" aria-pressed="false" data-w="Пусть на сердце всегда будет спокойно, а в твоём доме — тепло и мир."><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30.0 2.0L34.8 18.5L49.8 10.2L41.5 25.2L58.0 30.0L41.5 34.8L49.8 49.8L34.8 41.5L30.0 58.0L25.2 41.5L10.2 49.8L18.5 34.8L2.0 30.0L18.5 25.2L10.2 10.2L25.2 18.5z"/></svg><span>Покой</span></button>
+    <button class="sb rv" type="button" aria-pressed="false" data-w="Успеха тебе во всём благом. Ин шаа Аллах, у тебя всё получится."><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30.0 2.0L34.8 18.5L49.8 10.2L41.5 25.2L58.0 30.0L41.5 34.8L49.8 49.8L34.8 41.5L30.0 58.0L25.2 41.5L10.2 49.8L18.5 34.8L2.0 30.0L18.5 25.2L10.2 10.2L25.2 18.5z"/></svg><span>Успех</span></button>
+    <button class="sb rv" type="button" aria-pressed="false" data-w="Пусть рядом всегда будут люди, которые любят тебя искренне."><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30.0 2.0L34.8 18.5L49.8 10.2L41.5 25.2L58.0 30.0L41.5 34.8L49.8 49.8L34.8 41.5L30.0 58.0L25.2 41.5L10.2 49.8L18.5 34.8L2.0 30.0L18.5 25.2L10.2 10.2L25.2 18.5z"/></svg><span>Близкие</span></button>
+  </div>
+  <div class="card wishbox" id="wishbox" aria-live="polite"><p id="wishtext" class="mute">Выбери любую звезду</p></div>
+</section>
+
+<div class="sep rv"><svg viewBox="0 0 60 40"><use href="#moon"/></svg></div>
+
+<section id="surprise">
+  <button class="btn" id="open" type="button" aria-expanded="false" aria-controls="secret">Открыть сюрприз ✨</button>
+  <div id="secret" aria-live="polite">
+    <div class="card">
+      <p>Амир, я от всего сердца желаю тебе только благого.</p>
+      <p>Пусть Аллах примет твои благие намерения, простит ошибки, укрепит тебя в вере и наполнит твою жизнь светом и радостью.</p>
+      <p>Ин шаа Аллах, впереди тебя ждёт много хорошего.</p>
+      <span class="amin gold">Амин! 🤍</span>
+    </div>
+  </div>
+</section>
+
+<div class="sep rv"><svg viewBox="0 0 60 40"><use href="#moon"/></svg></div>
+
+<section id="end">
+  <div class="sky" aria-hidden="true">
+    <svg viewBox="0 0 60 96" style="left:8%;width:30px;--t:14s;--dl:0s;--x:34px"><use href="#lantern"/></svg>
+    <svg viewBox="0 0 60 96" style="left:20%;width:24px;--t:19s;--dl:5s;--x:-20px"><use href="#lantern"/></svg>
+    <svg viewBox="0 0 60 96" style="left:33%;width:36px;--t:12s;--dl:2s;--x:26px"><use href="#lantern"/></svg>
+    <svg viewBox="0 0 60 96" style="left:46%;width:28px;--t:17s;--dl:8s;--x:-30px"><use href="#lantern"/></svg>
+    <svg viewBox="0 0 60 96" style="left:58%;width:22px;--t:15s;--dl:3s;--x:22px"><use href="#lantern"/></svg>
+    <svg viewBox="0 0 60 96" style="left:70%;width:34px;--t:13s;--dl:10s;--x:-24px"><use href="#lantern"/></svg>
+    <svg viewBox="0 0 60 96" style="left:82%;width:26px;--t:18s;--dl:6s;--x:30px"><use href="#lantern"/></svg>
+    <svg viewBox="0 0 60 96" style="left:92%;width:30px;--t:16s;--dl:12s;--x:-18px"><use href="#lantern"/></svg>
+  </div>
+  <svg class="divider rv" viewBox="0 0 420 20"><use href="#div"/></svg>
+  <p class="end gold rv">Поздравляю ещё раз! 💚</p>
+  <svg class="divider rv" style="margin-top:1.2rem" viewBox="0 0 420 20"><use href="#div"/></svg>
+  <svg class="mosque" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <g fill="#c9971c" fill-opacity=".55" stroke="#f2c94c" stroke-width=".8">
+      <path d="M340 200v-60h120v60z"/><path d="M345 140c0-45 25-62 55-62s55 17 55 62z"/>
+      <path d="M399 78v-18M399 58a7 7 0 1 0 5 8 6 6 0 1 1-5-8z"/>
+      <path d="M150 200v-110l6-10 6 10v110zM638 200v-110l6-10 6 10v110z"/>
+      <path d="M215 200v-70l5-8 5 8v70zM575 200v-70l5-8 5 8v70z"/>
+      <path d="M240 200v-34c0-22 20-30 36-30s36 8 36 30v34zM488 200v-34c0-22 20-30 36-30s36 8 36 30v34z"/>
+      <path d="M40 200v-40h110v40zM650 200v-40h110v40z"/>
+    </g>
+    <path d="M385 200v-34c0-10 7-16 15-16s15 6 15 16v34z" fill="#fff3c4"/>
+  </svg>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const btn=document.getElementById('open'),box=document.getElementById('secret');
+btn.addEventListener('click',()=>{
+  const open=box.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open);
+  btn.textContent=open?'Скрыть сюрприз ✨':'Открыть сюрприз ✨';
+  if(open)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'center'}),100);
+});
+
+const endEl=document.getElementById('end');
+new IntersectionObserver(es=>es.forEach(e=>endEl.classList.toggle('go',e.isIntersecting)),{threshold:.1}).observe(endEl);
+const wt=document.getElementById('wishtext');
+document.querySelectorAll('.sb').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.sb').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+  b.classList.add('on');b.setAttribute('aria-pressed','true');
+  wt.className='';void wt.offsetWidth;wt.className='pop';wt.textContent='✦ '+b.dataset.w+' ✦';
+}));
+</script>
+</body>
+</html>
